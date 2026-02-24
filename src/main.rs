@@ -30,37 +30,53 @@
 //     return None;
 // }
 
-struct User {
-    id: u32,
-    name: String,
+// struct User {
+//     id: u32,
+//     name: String,
 
-}
+// }
 
 
-#[allow(dead_code)]
-enum PaymentStatus {
-    Pending,
-    Completed,
-    Failed(String), // optional datas
-}
+// #[allow(dead_code)]
+// enum PaymentStatus {
+//     Pending,
+//     Completed,
+//     Failed(String), // optional datas
+// }
 
-fn divide(a: i32, b: i32) -> Result<i32, String> {
-    if b == 0 {
-        return Err("Division by zero".to_string());
-    }
-    Ok(a / b)
-}
+// fn divide(a: i32, b: i32) -> Result<i32, String> {
+//     if b == 0 {
+//         return Err("Division by zero".to_string());
+//     }
+//     Ok(a / b)
+// }
 
 
    
 
 
-fn check(status: PaymentStatus) {
-    match status {
-        PaymentStatus::Pending => println!("Processing..."),
-        PaymentStatus::Completed => println!("Success"),
-        PaymentStatus::Failed(reason) => println!("Failed: {}", reason),
+// fn check(status: PaymentStatus) {
+//     match status {
+//         PaymentStatus::Pending => println!("Processing..."),
+//         PaymentStatus::Completed => println!("Success"),
+//         PaymentStatus::Failed(reason) => println!("Failed: {}", reason),
       
+//     }
+// }
+
+
+
+use std::fmt;
+#[derive(Debug)]
+
+struct Rect {
+    width: u32,
+    height: u32,
+}
+
+impl fmt::Display for Rect {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "({}, {})", self.width, self.height)
     }
 }
 fn main() {
@@ -80,20 +96,34 @@ fn main() {
 //     let random_uuid = Uuid::new_v4();
 //   println!("{}", random_uuid);
 
-let u = User {
-        id: 1,
-        name: String::from("Nikhil"),
+// let u = User {
+//         id: 1,
+//         name: String::from("Nikhil"),
     
-    };
+//     };
 
-    println!("{} - {}", u.id, u.name);
-check(PaymentStatus::Failed(String::from("Network error")));
+//     println!("{} - {}", u.id, u.name);
+// check(PaymentStatus::Failed(String::from("Network error")));
 
- match divide(10, 0) {
-        Ok(v) => println!("Value: {}", v),
-        Err(e) => println!("Error: {}", e),
-    }
+//  match divide(10, 0) {
+//         Ok(v) => println!("Value: {}", v),
+//         Err(e) => println!("Error: {}", e),
+//     }
 
+let x = -5; 
+// assert!(x>0,"x must be greater than 0"); // This will check if x is greater than 0, and if not, it will panic with the message "x must be greater than 0"
 
+// panic!("This is a panic!"); // This will cause the program to crash with a message
+
+println!("{:?}", x);
+println!("{:#?}", x); // pretty-print
+
+let v = vec![1, 2, 3];
+println!("{:?}", v);
+
+let s = Rect { width: 100, height: 100 };
+    println!("{:#?}", s);
 
 }
+
+
